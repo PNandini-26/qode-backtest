@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: #F6F3EC;
+  color: #1F2421;
+  font-family: 'Inter', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: #9C6B1F;
+  color: #F6F3EC;
+}
+
+/* thin scrollbar to match the desk aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F6F3EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #D9D2C2;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #9C6B1F;
+}
+
+/* number formatting helper */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* shared form input styling used across StrategyForm fields */
+.input-field {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background-color: #FCFAF5; /* panel */
+  border: 1px solid #D9D2C2; /* rule */
+  padding: 0.625rem 0.65rem;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: #1F2421; /* ink */
+  outline: none;
+  transition: border-color 0.15s ease;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.input-field:focus {
+  border-color: #9C6B1F; /* gold */
+}
+
+/* date inputs need extra right padding so the native picker icon
+   doesn't overlap the value, and a min-height to avoid clipped text */
+input[type="date"].input-field {
+  padding-right: 0.5rem;
+  min-height: 2.5rem;
+  color-scheme: light;
+}
+
+input[type="date"].input-field::-webkit-calendar-picker-indicator {
+  filter: invert(35%) sepia(40%) saturate(500%) hue-rotate(0deg);
+  cursor: pointer;
+  margin-left: 0.25rem;
+}
+
+input[type="number"].input-field {
+  font-variant-numeric: tabular-nums;
+}
+
+/* remove number input spinners for a cleaner look, keep them accessible on focus */
+input[type="number"].input-field::-webkit-inner-spin-button,
+input[type="number"].input-field::-webkit-outer-spin-button {
+  opacity: 0.5;
+}
